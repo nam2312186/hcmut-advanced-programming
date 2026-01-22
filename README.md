@@ -1,70 +1,70 @@
-# 📚 BÀI TẬP LỚN - LẬP TRÌNH NÂNG CAO (CO2039)
+# 📚 ADVANCED PROGRAMMING COURSE PROJECTS (CO2039)
 
-## 🎓 Thông tin môn học
-- **Môn học**: Lập trình nâng cao (Advanced Programming)
-- **Mã môn**: CO2039
-- **Trường**: Đại học Bách Khoa - ĐHQG TP.HCM
-- **Khoa**: Khoa học và Kỹ thuật Máy tính
-- **Học kỳ**: HK242 (2024-2025)
-
----
-
-## 📋 Tổng quan
-
-Repository này chứa 3 bài tập lớn với các chủ đề và ngôn ngữ khác nhau:
-
-| BTL | Chủ đề | Ngôn ngữ | Kỹ thuật chính |
-|-----|--------|----------|----------------|
-| **BTL 1** | Battle Simulation | Java | OOP, Inheritance, Polymorphism |
-| **BTL 2** | Stock Monitoring System | Java (Maven) | Design Patterns (Observer, Adapter, Singleton) |
-| **BTL 3** | Symbol Table Simulation | Python | Functional Programming |
+## 🎓 Course Information
+- **Course**: Advanced Programming
+- **Course Code**: CO2039
+- **University**: Ho Chi Minh City University of Technology - VNU-HCM
+- **Faculty**: Faculty of Computer Science and Engineering
+- **Semester**: HK242 (2024-2025)
 
 ---
 
-## 🎮 BTL 1: Let the Battle Commence
+## 📋 Overview
 
-### Mô tả
-Xây dựng hệ thống mô phỏng trận chiến giữa các nhân vật (Fighter) và quái vật (Monster) với các quy tắc chiến đấu khác nhau dựa trên loại nhân vật và điều kiện mặt đất (ground).
+This repository contains 3 major projects with different topics and programming languages:
 
-### Các class đã implement
+| Project | Topic | Language | Main Techniques |
+|---------|-------|----------|-----------------|
+| **Project 1** | Battle Simulation | Java | OOP, Inheritance, Polymorphism |
+| **Project 2** | Stock Monitoring System | Java (Maven) | Design Patterns (Observer, Adapter, Singleton) |
+| **Project 3** | Symbol Table Simulation | Python | Functional Programming |
+
+---
+
+## 🎮 Project 1: Let the Battle Commence
+
+### Description
+Build a battle simulation system between characters (Fighters) and monsters (Monsters) with different combat rules based on character type and ground conditions.
+
+### Implemented Classes
 
 #### 1. **Knight.java**
 ```java
-// CombatScore dựa trên WP và ground
-- Ground là số chính phương → CombatScore = baseHP × 2
+// CombatScore based on WP and ground
+- Ground is a perfect square → CombatScore = baseHP × 2
 - WP = 1 → CombatScore = baseHP
-- Trường hợp còn lại → CombatScore = baseHP / 10
+- Otherwise → CombatScore = baseHP / 10
 ```
 
 #### 2. **Warrior.java**
 ```java
-// Tương tự Knight nhưng với số nguyên tố
-- Ground là số nguyên tố → CombatScore = baseHP × 2
+// Similar to Knight but with prime numbers
+- Ground is a prime number → CombatScore = baseHP × 2
 - WP = 1 → CombatScore = baseHP
-- Trường hợp còn lại → CombatScore = baseHP / 10
+- Otherwise → CombatScore = baseHP / 10
 ```
 
 #### 3. **Paladin.java**
 ```java
-// Chiến binh thiên đường
-- baseHP là số Fibonacci Fn (n > 2) → CombatScore = 1000 + n
-- Trường hợp còn lại → CombatScore = baseHP × 3
+// Holy warrior
+- baseHP is Fibonacci number Fn (n > 2) → CombatScore = 1000 + n
+- Otherwise → CombatScore = baseHP × 3
 ```
 
 #### 4. **DeathEater.java**
 ```java
-// Quái vật với MP là số phức C = (real, imaginary)
+// Monster with MP as complex number C = (real, imaginary)
 - CombatScore = |real| + |imaginary| = magnitude
 ```
 
 ### Utilities
-- **Complex.java**: Class biểu diễn số phức với method `getMagnitude()`
-- **Utility.java**: Các hàm helper:
-  - `isPrime(int num)`: Kiểm tra số nguyên tố
-  - `isSquare(int num)`: Kiểm tra số chính phương
-  - `isFibonacci(int n)`: Kiểm tra số Fibonacci và trả về index
+- **Complex.java**: Class representing complex numbers with `getMagnitude()` method
+- **Utility.java**: Helper functions:
+  - `isPrime(int num)`: Check if number is prime
+  - `isSquare(int num)`: Check if number is perfect square
+  - `isFibonacci(int n)`: Check if number is Fibonacci and return index
 
-### Cấu trúc thư mục
+### Directory Structure
 ```
 BTL1/Initial Code/
 ├── class/              # Bytecode files (provided)
@@ -85,7 +85,7 @@ BTL1/Initial Code/
     └── Utility.java
 ```
 
-### Cách chạy
+### How to Run
 ```bash
 cd "BTL1/Initial Code"
 javac -cp class source/*.java util/*.java
@@ -94,49 +94,49 @@ java -cp "class;source;util" Main
 
 ---
 
-## 📈 BTL 2: Real-time Stock Monitoring System
+## 📈 Project 2: Real-time Stock Monitoring System
 
-### Mô tả
-Hệ thống theo dõi giá cổ phiếu real-time từ sàn HOSE và HNX, hiển thị thông tin theo nhiều dạng view khác nhau. Sử dụng các Design Pattern: **Observer**, **Adapter**, và **Singleton**.
+### Description
+A real-time stock price monitoring system for HOSE and HNX exchanges, displaying information in various view formats. Utilizes Design Patterns: **Observer**, **Adapter**, and **Singleton**.
 
-### Kiến trúc hệ thống
+### System Architecture
 
 #### Design Patterns
 1. **Observer Pattern**
-   - `StockFeeder` (Subject): Quản lý và thông báo giá cổ phiếu
-   - `StockViewer` (Observer Interface): Nhận cập nhật giá
+   - `StockFeeder` (Subject): Manages and notifies stock prices
+   - `StockViewer` (Observer Interface): Receives price updates
 
 2. **Adapter Pattern**
-   - `HoseAdapter`: Chuyển đổi dữ liệu từ `HosePriceFetchLib`
-   - `HnxAdapter`: Chuyển đổi dữ liệu từ `HnxPriceFetchLib`
+   - `HoseAdapter`: Converts data from `HosePriceFetchLib`
+   - `HnxAdapter`: Converts data from `HnxPriceFetchLib`
 
 3. **Singleton Pattern**
-   - `StockFeeder`: Đảm bảo chỉ có 1 instance duy nhất
-   - `Logger`: Quản lý logging tập trung
+   - `StockFeeder`: Ensures only one instance exists
+   - `Logger`: Centralized logging management
 
-### Các View đã implement
+### Implemented Views
 
 #### 1. **StockRealtimePriceView**
-- Hiển thị giá real-time ngay khi có thay đổi
-- So sánh với giá trước đó
-- Log khi phát hiện sự thay đổi
+- Displays real-time prices when changes occur
+- Compares with previous price
+- Logs when changes are detected
 
 #### 2. **StockTickerView**
-- Cập nhật mỗi 10 giây
-- Hiển thị: highest, lowest, opening, closing, volume, average price, timestamp
-- Tính toán các chỉ số từ dữ liệu tích lũy
+- Updates every 10 seconds
+- Displays: highest, lowest, opening, closing, volume, average price, timestamp
+- Calculates metrics from accumulated data
 
 #### 3. **StockAlertView**
-- Cảnh báo khi giá vượt ngưỡng (threshold)
-- Alert khi: `price >= highThreshold` hoặc `price <= lowThreshold`
-- Tránh alert trùng lặp cho cùng một giá
+- Alerts when price exceeds threshold
+- Alert when: `price >= highThreshold` or `price <= lowThreshold`
+- Avoids duplicate alerts for the same price
 
-### Quy tắc nghiệp vụ
-- `PriceFetchManager` fetch data mỗi **1 phút**
-- `StockTickerView` log mỗi **10 giây**
-- Lỗi khi register/unregister: "Error when [register/unregister] with \<stockCode\>"
+### Business Rules
+- `PriceFetchManager` fetches data every **1 minute**
+- `StockTickerView` logs every **10 seconds**
+- Error when register/unregister: "Error when [register/unregister] with \<stockCode\>"
 
-### Cấu trúc thư mục (Maven Standard)
+### Directory Structure (Maven Standard)
 ```
 BTL2/Initial Code/
 ├── pom.xml
@@ -164,75 +164,75 @@ BTL2/Initial Code/
 └── target/
 ```
 
-### Cách chạy
+### How to Run
 ```bash
 cd "BTL2/Initial Code"
 mvn clean compile
 mvn exec:java -Dexec.mainClass="com.myproject.Main"
 
-# Hoặc chạy test
+# Or run tests
 mvn test
 ```
 
 ---
 
-## 🔄 BTL 3: Mô phỏng Symbol Table
+## 🔄 Project 3: Symbol Table Simulation
 
-### Mô tả
-Xây dựng Symbol Table (bảng ghi đối tượng) như trong compiler, sử dụng **Functional Programming** với Python. Quản lý scope, kiểu dữ liệu và phát hiện lỗi ngữ nghĩa.
+### Description
+Build a Symbol Table (object registry) similar to those in compilers, using **Functional Programming** with Python. Manages scope, data types and detects semantic errors.
 
-### Các lệnh được hỗ trợ
+### Supported Commands
 
-| Lệnh | Cú pháp | Mô tả |
-|------|---------|-------|
-| **INSERT** | `INSERT <name> <type>` | Thêm identifier vào scope hiện tại (type: `number`/`string`) |
-| **ASSIGN** | `ASSIGN <name> <value>` | Gán giá trị cho identifier |
-| **LOOKUP** | `LOOKUP <name>` | Tìm identifier và trả về level của scope chứa nó |
-| **BEGIN** | `BEGIN` | Mở một scope mới (tăng level) |
-| **END** | `END` | Đóng scope hiện tại |
-| **PRINT** | `PRINT` | In tất cả identifier theo thứ tự khai báo (`name//level`) |
-| **RPRINT** | `RPRINT` | In ngược từ scope con → scope cha |
+| Command | Syntax | Description |
+|---------|--------|-------------|
+| **INSERT** | `INSERT <name> <type>` | Add identifier to current scope (type: `number`/`string`) |
+| **ASSIGN** | `ASSIGN <name> <value>` | Assign value to identifier |
+| **LOOKUP** | `LOOKUP <name>` | Find identifier and return level of containing scope |
+| **BEGIN** | `BEGIN` | Open a new scope (increase level) |
+| **END** | `END` | Close current scope |
+| **PRINT** | `PRINT` | Print all identifiers in declaration order (`name//level`) |
+| **RPRINT** | `RPRINT` | Print in reverse from child scope → parent scope |
 
-### Các lỗi ngữ nghĩa
+### Semantic Errors
 
-| Lỗi | Mô tả |
-|-----|-------|
-| `Undeclared` | Identifier chưa được khai báo |
-| `Redeclared` | Khai báo lại identifier trong cùng scope |
-| `TypeMismatch` | Gán giá trị sai kiểu |
-| `UnclosedBlock` | Thiếu END cho BEGIN (kèm level) |
-| `UnknownBlock` | END không có BEGIN tương ứng |
-| `InvalidInstruction` | Lệnh không hợp lệ |
+| Error | Description |
+|-------|-------------|
+| `Undeclared` | Identifier not declared |
+| `Redeclared` | Redeclaration of identifier in same scope |
+| `TypeMismatch` | Assignment of wrong type |
+| `UnclosedBlock` | Missing END for BEGIN (with level) |
+| `UnknownBlock` | END without corresponding BEGIN |
+| `InvalidInstruction` | Invalid command |
 
-### Quy tắc Functional Programming
+### Functional Programming Rules
 
-✅ **Được phép:**
-- Hàm `def`
+✅ **Allowed:**
+- Functions `def`
 - List comprehension
 - High-order functions (map, filter, reduce)
 - Recursion
-- Biến cục bộ (chỉ gán 1 lần)
+- Local variables (assigned only once)
 
-❌ **KHÔNG được phép:**
-- Vòng lặp `for`, `while`
+❌ **NOT allowed:**
+- Loops `for`, `while`
 - Class definition
-- Biến toàn cục
-- Gán lại biến (reassignment)
-- Import ngoài: `StaticError`, `Symbol`, `functools`
+- Global variables
+- Variable reassignment
+- Imports other than: `StaticError`, `Symbol`, `functools`
 
-### Ví dụ
+### Examples
 
-#### Ví dụ 1: Shadowing (khai báo lại trong scope khác)
+#### Example 1: Shadowing (redeclaration in different scope)
 ```python
 INSERT x number    # success
 BEGIN              # Level 1
 INSERT x string    # success (shadowing allowed)
-LOOKUP x           # 1 (tìm thấy ở level 1)
+LOOKUP x           # 1 (found at level 1)
 END
-LOOKUP x           # 0 (tìm thấy ở level 0)
+LOOKUP x           # 0 (found at level 0)
 ```
 
-#### Ví dụ 2: PRINT vs RPRINT
+#### Example 2: PRINT vs RPRINT
 ```python
 INSERT a number    # success
 INSERT b string    # success
@@ -243,20 +243,20 @@ RPRINT             # c//1 b//0 a//0
 END
 ```
 
-#### Ví dụ 3: Lỗi TypeMismatch
+#### Example 3: TypeMismatch Error
 ```python
 INSERT x number    # success
 ASSIGN x 'abc'     # TypeMismatch: ASSIGN x 'abc'
 ```
 
-### Cấu trúc thư mục
+### Directory Structure
 ```
 BTL3/Initial_test/
 ├── main.py                    # Entry point
-├── SymbolTable.py            # Implementation (nộp)
+├── SymbolTable.py            # Implementation (to submit)
 ├── Symbol.py                 # Symbol class (provided)
 ├── StaticError.py            # Error classes (provided)
-├── TestSuite.py              # Test cases (nộp, ≥50 tests)
+├── TestSuite.py              # Test cases (to submit, ≥50 tests)
 ├── TestUtils.py              # Test utilities (provided)
 └── testcase/
     ├── input/                # Input files
@@ -264,78 +264,78 @@ BTL3/Initial_test/
     └── solution/             # Solution output
 ```
 
-### Cách chạy
+### How to Run
 ```bash
 cd "BTL3/Initial_test"
 python TestSuite.py
 
-# Hoặc chạy từng test
+# Or run individual test
 python main.py testcase/input/100.txt
 ```
 
 ### Statistics
-- **Test cases đã viết**: 101+ tests (test_0 đến test_100+)
-- **Dòng code**: 207 dòng trong SymbolTable.py
-- **Functional approach**: 100% tuân thủ (no loops, no classes)
+- **Test cases written**: 101+ tests (test_0 to test_100+)
+- **Lines of code**: 207 lines in SymbolTable.py
+- **Functional approach**: 100% compliant (no loops, no classes)
 
 ---
 
-## 📝 Hướng dẫn nộp bài
+## 📝 Submission Guidelines
 
-### BTL 1 & BTL 2
-1. Đổi tên folder `Initial Code` → `TenBan_MSSV`
-   - Ví dụ: `NguyenVanA_1952968`
-2. Nén thành file ZIP
-3. Nộp qua LMS
+### Project 1 & Project 2
+1. Rename folder `Initial Code` → `YourName_StudentID`
+   - Example: `NguyenVanA_1952968`
+2. Compress to ZIP file
+3. Submit via LMS
 
-### BTL 3
-- Chỉ nộp **2 files**:
+### Project 3
+- Submit only **2 files**:
   - `SymbolTable.py`
   - `TestSuite.py` (≥50 test cases)
 
 ---
 
-## ⚠️ Lưu ý quan trọng
+## ⚠️ Important Notes
 
-### BTL 2: Công thức tính điểm cuối kỳ
+### Project 2: Final Score Calculation Formula
 ```
 Final Assignment Score = Assignment Score × (Correct Answers in Final / Total Related Questions in Final)
 ```
 
-**Ví dụ:**
+**Example:**
 - Pass 95/100 test cases
-- Trả lời đúng 5/10 câu hỏi liên quan trong thi cuối kỳ
-- **Điểm cuối cùng** = 95 × (5/10) = **47.5 điểm**
+- Answer 5/10 related questions correctly in final exam
+- **Final score** = 95 × (5/10) = **47.5 points**
 
-### Chống gian lận
-- Tự hoàn thành bài tập
-- Bảo vệ code của mình
-- Vi phạm → Xử lý theo quy định nhà trường
-
----
-
-## 🛠️ Công nghệ sử dụng
-
-| BTL | Ngôn ngữ | Framework/Tools | Patterns/Paradigm |
-|-----|----------|-----------------|-------------------|
-| BTL 1 | Java 8+ | - | OOP, Inheritance, Polymorphism |
-| BTL 2 | Java 8+ | Maven 3.x | Observer, Adapter, Singleton |
-| BTL 3 | Python 3.x | functools | Functional Programming |
+### Academic Integrity
+- Complete assignments independently
+- Protect your code
+- Violations → Handled according to university regulations
 
 ---
 
-## 📊 Tiến độ hoàn thành
+## 🛠️ Technologies Used
 
-- [x] BTL 1: Let the Battle Commence ✅
+| Project | Language | Framework/Tools | Patterns/Paradigm |
+|---------|----------|-----------------|-------------------|
+| Project 1 | Java 8+ | - | OOP, Inheritance, Polymorphism |
+| Project 2 | Java 8+ | Maven 3.x | Observer, Adapter, Singleton |
+| Project 3 | Python 3.x | functools | Functional Programming |
+
+---
+
+## 📊 Completion Progress
+
+- [x] Project 1: Let the Battle Commence ✅
   - [x] Knight, Warrior, Paladin, DeathEater
   - [x] Utility functions
   - [x] Complex number handling
-- [x] BTL 2: Stock Monitoring System ✅
+- [x] Project 2: Stock Monitoring System ✅
   - [x] Observer Pattern
   - [x] Adapter Pattern
   - [x] Singleton Pattern
   - [x] All View implementations
-- [x] BTL 3: Symbol Table ✅
+- [x] Project 3: Symbol Table ✅
   - [x] All commands (INSERT, ASSIGN, LOOKUP, BEGIN, END, PRINT, RPRINT)
   - [x] Error handling
   - [x] 101+ test cases
@@ -343,34 +343,34 @@ Final Assignment Score = Assignment Score × (Correct Answers in Final / Total R
 
 ---
 
-## 🔗 Tham khảo
+## 🔗 References
 
-### BTL 1
+### Project 1
 - Java Documentation: https://docs.oracle.com/javase/8/docs/
 - Object-Oriented Programming principles
 
-### BTL 2
+### Project 2
 - Design Patterns: Gang of Four
 - Maven Standard Directory Layout: https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
 
-### BTL 3
+### Project 3
 - Functional Programming in Python
 - Compiler Design - Symbol Tables
 
 ---
 
-## 📧 Liên hệ
+## 📧 Contact
 
-- **Môn học**: Lập trình nâng cao (CO2039)
-- **Khoa**: Khoa học và Kỹ thuật Máy tính
-- **Trường**: Đại học Bách Khoa - ĐHQG TP.HCM
+- **Course**: Advanced Programming (CO2039)
+- **Faculty**: Faculty of Computer Science and Engineering
+- **University**: Ho Chi Minh City University of Technology - VNU-HCM
 
 ---
 
 ## 📜 License
 
-Các bài tập này thuộc về môn Lập trình nâng cao - Đại học Bách Khoa TP.HCM.  
-Chỉ sử dụng cho mục đích học tập.
+These assignments belong to the Advanced Programming course - Ho Chi Minh City University of Technology.  
+For educational purposes only.
 
 ---
 
