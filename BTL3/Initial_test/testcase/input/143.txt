@@ -1,0 +1,8 @@
+INSERT s number
+BEGIN
+LOOKUP s
+INSERT s string
+BEGIN
+LOOKUP s
+END
+END

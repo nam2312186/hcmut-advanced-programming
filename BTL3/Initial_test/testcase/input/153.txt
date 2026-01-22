@@ -1,0 +1,6 @@
+INSERT p number
+BEGIN
+INSERT p number
+ASSIGN p 1
+END
+LOOKUP p

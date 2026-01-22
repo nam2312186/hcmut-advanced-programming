@@ -1,0 +1,4 @@
+INSERT m number
+INSERT n string
+ASSIGN n 'hi'
+LOOKUP m

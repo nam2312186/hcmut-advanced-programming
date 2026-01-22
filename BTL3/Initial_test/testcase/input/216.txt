@@ -1,0 +1,2 @@
+INSERT z string
+ASSIGN z 'xyz'

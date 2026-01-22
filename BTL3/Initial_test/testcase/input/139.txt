@@ -1,0 +1,7 @@
+INSERT w number
+BEGIN
+BEGIN
+INSERT z string
+PRINT
+END
+END

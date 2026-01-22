@@ -1,0 +1,5 @@
+INSERT u number
+BEGIN
+INSERT u string
+PRINT
+END

@@ -1,0 +1,7 @@
+INSERT k number
+BEGIN
+BEGIN
+INSERT m string
+RPRINT
+END
+END

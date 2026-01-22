@@ -1,0 +1,2 @@
+INSERT z number
+ASSIGN p 5

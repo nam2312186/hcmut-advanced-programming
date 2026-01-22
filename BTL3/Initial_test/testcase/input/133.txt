@@ -1,0 +1,3 @@
+INSERT k number
+INSERT m number
+PRINT

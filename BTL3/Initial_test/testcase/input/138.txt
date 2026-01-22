@@ -1,0 +1,5 @@
+INSERT v number
+BEGIN
+INSERT v string
+RPRINT
+END

@@ -1,0 +1,2 @@
+INSERT q string
+ASSIGN q 's'

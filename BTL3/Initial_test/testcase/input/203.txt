@@ -1,0 +1,6 @@
+BEGIN
+BEGIN
+BEGIN
+INSERT t number
+END
+END

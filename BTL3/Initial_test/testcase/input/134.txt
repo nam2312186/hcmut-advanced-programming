@@ -1,0 +1,3 @@
+INSERT n number
+INSERT p number
+RPRINT

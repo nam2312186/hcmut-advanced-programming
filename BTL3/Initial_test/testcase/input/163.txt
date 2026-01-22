@@ -1,0 +1,3 @@
+INSERT u number
+INSERT v string
+ASSIGN u v

@@ -1,0 +1,8 @@
+INSERT s number
+BEGIN
+BEGIN
+INSERT s string
+ASSIGN s 't'
+END
+END
+PRINT

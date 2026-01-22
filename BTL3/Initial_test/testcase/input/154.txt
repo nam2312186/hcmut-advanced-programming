@@ -1,0 +1,6 @@
+INSERT q number
+BEGIN
+INSERT q string
+ASSIGN q 'z'
+LOOKUP q
+END

@@ -1,0 +1,6 @@
+BEGIN
+INSERT u number
+BEGIN
+INSERT u string
+END
+ASSIGN u 'xyz'

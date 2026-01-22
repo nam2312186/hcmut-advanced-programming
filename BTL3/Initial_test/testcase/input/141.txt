@@ -1,0 +1,7 @@
+INSERT n number
+BEGIN
+INSERT p number
+BEGIN
+PRINT
+END
+END

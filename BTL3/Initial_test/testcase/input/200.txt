@@ -1,0 +1,3 @@
+BEGIN
+INSERT u number
+LOOKUP u

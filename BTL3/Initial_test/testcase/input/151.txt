@@ -1,0 +1,4 @@
+INSERT z number
+INSERT k string
+ASSIGN z 10
+LOOKUP k

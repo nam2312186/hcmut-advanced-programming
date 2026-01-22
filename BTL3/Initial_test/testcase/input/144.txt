@@ -1,0 +1,6 @@
+INSERT t number
+BEGIN
+BEGIN
+LOOKUP t
+END
+END

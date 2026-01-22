@@ -1,0 +1,4 @@
+INSERT k number
+BEGIN
+INSERT k string
+END

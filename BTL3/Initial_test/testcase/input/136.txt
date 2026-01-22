@@ -1,0 +1,5 @@
+INSERT s number
+BEGIN
+INSERT t string
+RPRINT
+END

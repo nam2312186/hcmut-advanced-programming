@@ -1,0 +1,7 @@
+INSERT r number
+BEGIN
+BEGIN
+INSERT r number
+END
+END
+LOOKUP r

@@ -1,0 +1,9 @@
+INSERT k string
+BEGIN
+BEGIN
+INSERT m number
+INSERT n string
+BEGIN
+BEGIN
+END
+END

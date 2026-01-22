@@ -1,0 +1,4 @@
+BEGIN
+INSERT w number
+INSERT w string
+END

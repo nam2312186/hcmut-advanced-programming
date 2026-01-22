@@ -1,0 +1,8 @@
+INSERT k number
+BEGIN
+INSERT m string
+END
+BEGIN
+INSERT n number
+PRINT
+END

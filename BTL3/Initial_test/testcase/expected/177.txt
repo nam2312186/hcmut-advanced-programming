@@ -1,0 +1,1 @@
+Invalid: INSERT k@m string

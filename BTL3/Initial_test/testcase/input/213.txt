@@ -1,0 +1,2 @@
+ASSIGN m 5
+ASSIGN m 'xyz'

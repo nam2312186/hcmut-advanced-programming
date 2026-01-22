@@ -1,0 +1,6 @@
+BEGIN
+INSERT v number
+BEGIN
+LOOKUP v
+END
+END

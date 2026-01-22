@@ -1,0 +1,7 @@
+INSERT q number
+BEGIN
+INSERT r number
+BEGIN
+RPRINT
+END
+END

@@ -1,0 +1,4 @@
+INSERT u number
+BEGIN
+INSERT v number
+RPRINT

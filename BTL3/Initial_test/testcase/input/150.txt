@@ -1,0 +1,3 @@
+BEGIN
+END
+INSERT w number
